@@ -1,0 +1,1926 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Power Edge Solution and Services</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+        rel="stylesheet">
+    <style>
+        /* =========================================================
+   POWER EDGE SOLUTION AND SERVICES
+   THEME: MIDNIGHT EMERALD & GOLD (MOBILE-FIRST REDESIGN)
+   Palette: Deep Emerald #061412 • Surface #0A1F1C • Card #0E2622
+            Gold/Amber #F59E0B • Emerald Glow #10B981
+========================================================= */
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --bg-deep: #061412;
+            --bg-surface: #0A1F1C;
+            --bg-card: rgba(14, 38, 34, 0.88);
+            --bg-card-solid: #0E2622;
+            --bg-card-hover: #13332E;
+
+            --text-main: #F3FAF8;
+            --text-muted: #98B8B1;
+            --text-dim: #62837C;
+
+            --amber: #F59E0B;
+            --amber-bright: #FBBF24;
+            --amber-glow: rgba(245, 158, 11, 0.25);
+            --cyan: #10B981;
+            --cyan-glow: rgba(16, 185, 129, 0.18);
+
+            --border: rgba(152, 184, 177, 0.18);
+            --border-amber: rgba(245, 158, 11, 0.45);
+
+            --font-serif: 'Playfair Display', 'Georgia', serif;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 22px;
+
+            --shadow-card: 0 12px 36px rgba(0, 0, 0, 0.42);
+            --shadow-glow: 0 16px 42px rgba(16, 185, 129, 0.18);
+
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
+            --t-fast: 0.22s var(--ease);
+            --t-med: 0.38s var(--ease);
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes heroGlowPulse {
+            0%, 100% { opacity: 0.55; transform: scale(1); }
+            50% { opacity: 0.85; transform: scale(1.06); }
+        }
+
+        @keyframes editorialFadeUp {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+            will-change: opacity, transform;
+        }
+
+        .reveal-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== BASE ===== */
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-deep);
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background:
+                radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.18), transparent 38%),
+                radial-gradient(circle at 85% 20%, rgba(245, 158, 11, 0.14), transparent 36%),
+                radial-gradient(circle at 50% 82%, rgba(16, 185, 129, 0.08), transparent 44%),
+                #061412;
+            color: var(--text-main);
+            line-height: 1.7;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-deep); }
+        ::-webkit-scrollbar-thumb { background: #1E443E; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--amber); }
+
+        img { max-width: 100%; height: auto; display: block; }
+        a { color: inherit; text-decoration: none; }
+
+        /* ===== NAVBAR ===== */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 5%;
+            background: rgba(6, 20, 18, 0.92);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-family: var(--font-sans);
+            font-size: clamp(14px, 1.4vw, 19px);
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, #FFFFFF 0%, #FBBF24 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            white-space: nowrap;
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: var(--bg-card-solid);
+            color: var(--amber);
+            font-size: 18px;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background var(--t-fast), border-color var(--t-fast);
+        }
+
+        .mobile-menu-toggle:hover {
+            border-color: var(--amber);
+            background: var(--bg-card-hover);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        nav a {
+            position: relative;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            padding: 4px 0;
+            white-space: nowrap;
+            transition: color var(--t-fast);
+        }
+
+        nav a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -3px;
+            width: 0;
+            height: 2px;
+            border-radius: 2px;
+            background: linear-gradient(90deg, var(--amber), var(--cyan));
+            transition: width var(--t-med);
+        }
+
+        nav a:hover { color: var(--text-main); }
+        nav a:hover::after { width: 100%; }
+
+        .lang-select {
+            background: var(--bg-card-solid);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 7px 10px;
+            font-family: var(--font-sans);
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .lang-select:focus { border-color: var(--amber); }
+
+        /* ===== HERO ===== */
+        .hero {
+            position: relative;
+            width: min(1240px, calc(100% - 40px));
+            margin: 28px auto 0;
+            padding: clamp(56px, 8vw, 108px) clamp(28px, 5vw, 68px);
+            border-radius: var(--radius-lg);
+            background:
+                radial-gradient(circle at 85% 25%, rgba(245, 158, 11, 0.22), transparent 42%),
+                radial-gradient(circle at 15% 85%, rgba(16, 185, 129, 0.22), transparent 40%),
+                linear-gradient(145deg, #0D2622 0%, #071714 100%);
+            border: 1px solid rgba(245, 158, 11, 0.26);
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+            animation: editorialFadeUp 0.7s var(--ease) both;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: -120px;
+            right: -120px;
+            width: 340px;
+            height: 340px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.26), transparent 70%);
+            filter: blur(40px);
+            pointer-events: none;
+            animation: heroGlowPulse 6s ease-in-out infinite;
+        }
+
+        .hero-content { position: relative; z-index: 1; max-width: 820px; }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 16px;
+            border-radius: 999px;
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(245, 158, 11, 0.4);
+            font-size: 11.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--amber-bright);
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-family: var(--font-serif);
+            font-size: clamp(34px, 5.8vw, 70px);
+            font-weight: 700;
+            line-height: 1.08;
+            letter-spacing: -0.02em;
+            color: #FFFFFF;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            font-style: italic;
+            font-weight: 600;
+            background: linear-gradient(90deg, #FBBF24 0%, #34D399 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: clamp(15px, 1.5vw, 18px);
+            line-height: 1.8;
+            color: var(--text-muted);
+            max-width: 620px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 32px;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 24px;
+            border-radius: var(--radius-sm);
+            border: 1px solid transparent;
+            background: linear-gradient(135deg, var(--amber) 0%, #D97706 100%);
+            color: #061412;
+            font-family: var(--font-sans);
+            font-size: 12.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            cursor: pointer;
+            box-shadow: 0 8px 22px rgba(245, 158, 11, 0.25);
+            transition: transform var(--t-fast), box-shadow var(--t-fast), filter var(--t-fast);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(245, 158, 11, 0.38);
+            filter: brightness(1.06);
+        }
+
+        .btn:active { transform: translateY(0); }
+
+        .btn-call,
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            box-shadow: none;
+        }
+
+        .btn-call:hover,
+        .btn-secondary:hover {
+            background: rgba(16, 185, 129, 0.14);
+            border-color: var(--cyan);
+            color: #FFFFFF;
+            box-shadow: 0 8px 22px rgba(16, 185, 129, 0.2);
+        }
+
+        /* ===== SECTIONS ===== */
+        section {
+            width: min(1240px, calc(100% - 40px));
+            margin: 68px auto 0;
+        }
+
+        .section-title {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto 34px;
+            padding-bottom: 16px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            width: 68px;
+            height: 3px;
+            border-radius: 99px;
+            background: linear-gradient(90deg, var(--amber), var(--cyan));
+        }
+
+        .section-title h2 {
+            font-family: var(--font-serif);
+            font-size: clamp(26px, 3.6vw, 42px);
+            font-weight: 700;
+            line-height: 1.15;
+            color: #FFFFFF;
+            margin-bottom: 8px;
+        }
+
+        .section-title p {
+            font-size: 14.5px;
+            color: var(--text-muted);
+        }
+
+        /* ===== ABOUT ===== */
+        .about>div {
+            position: relative;
+            padding: 40px;
+            border-radius: var(--radius-lg);
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-card);
+            backdrop-filter: blur(12px);
+        }
+
+        .about>div::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 36px;
+            right: 36px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--amber), var(--cyan), transparent);
+        }
+
+        .about h2 {
+            font-family: var(--font-serif);
+            font-size: clamp(24px, 2.8vw, 34px);
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 14px;
+        }
+
+        .about p {
+            font-size: 15px;
+            line-height: 1.85;
+            color: var(--text-muted);
+            max-width: 820px;
+        }
+
+        /* ===== MODERN MOBILE-FIRST CALCULATOR ===== */
+        .calc-wrapper {
+            max-width: 860px;
+            margin: 0 auto;
+            border-radius: var(--radius-lg);
+            background: #081C18;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+            overflow: hidden;
+        }
+
+        .calc-top-strip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 16px 22px;
+            background: linear-gradient(90deg, rgba(16, 185, 129, 0.16) 0%, rgba(245, 158, 11, 0.12) 100%);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .calc-top-stats {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .calc-stat-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: rgba(6, 20, 18, 0.72);
+            border: 1px solid var(--border);
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .calc-stat-chip strong {
+            color: var(--amber-bright);
+        }
+
+        .calc-body {
+            padding: 22px;
+        }
+
+        .calc-grid-items {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .calc-row-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 12px 14px;
+            border-radius: var(--radius-md);
+            background: rgba(14, 38, 34, 0.72);
+            border: 1px solid var(--border);
+            transition: border-color var(--t-fast), background var(--t-fast), box-shadow var(--t-fast);
+        }
+
+        .calc-row-card.is-active {
+            border-color: var(--amber);
+            background: rgba(245, 158, 11, 0.08);
+            box-shadow: 0 6px 18px rgba(245, 158, 11, 0.1);
+        }
+
+        .calc-row-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .calc-row-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            font-size: 17px;
+            flex-shrink: 0;
+        }
+
+        .calc-row-text {
+            min-width: 0;
+        }
+
+        .calc-item-name {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.25;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .calc-item-watt {
+            font-size: 10.5px;
+            font-weight: 600;
+            color: #34D399;
+            margin-top: 2px;
+        }
+
+        .calc-stepper {
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+            background: #061412;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 3px;
+            flex-shrink: 0;
+        }
+
+        .calc-stepper button {
+            width: 32px;
+            height: 32px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--amber-bright);
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            -webkit-tap-highlight-color: transparent;
+            transition: background var(--t-fast), color var(--t-fast), transform 0.12s ease;
+        }
+
+        .calc-stepper button:active {
+            transform: scale(0.92);
+        }
+
+        .calc-stepper button:hover {
+            background: var(--amber);
+            color: #061412;
+        }
+
+        .calc-stepper input {
+            width: 28px;
+            text-align: center;
+            border: none;
+            background: transparent;
+            color: #FFFFFF;
+            font-size: 13.5px;
+            font-weight: 800;
+            outline: none;
+        }
+
+        /* Duration Panel */
+        .calc-duration-panel {
+            margin-top: 18px;
+            padding: 16px 18px;
+            border-radius: var(--radius-md);
+            background: rgba(6, 20, 18, 0.78);
+            border: 1px solid var(--border);
+        }
+
+        .calc-duration-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .calc-duration-head label {
+            font-size: 11.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-main);
+        }
+
+        .calc-duration-value {
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: rgba(245, 158, 11, 0.18);
+            border: 1px solid rgba(245, 158, 11, 0.45);
+            color: var(--amber-bright);
+            font-size: 12.5px;
+            font-weight: 800;
+        }
+
+        .calc-slider {
+            width: 100%;
+            height: 6px;
+            -webkit-appearance: none;
+            appearance: none;
+            border-radius: 999px;
+            background: rgba(152, 184, 177, 0.25);
+            outline: none;
+            margin-bottom: 14px;
+            cursor: pointer;
+        }
+
+        .calc-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--amber-bright);
+            border: 3px solid #061412;
+            box-shadow: 0 2px 8px rgba(245, 158, 11, 0.5);
+            cursor: pointer;
+        }
+
+        .calc-slider::-moz-range-thumb {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--amber-bright);
+            border: 3px solid #061412;
+            box-shadow: 0 2px 8px rgba(245, 158, 11, 0.5);
+            cursor: pointer;
+        }
+
+        .calc-preset-row {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .calc-preset-btn {
+            padding: 8px 4px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: rgba(14, 38, 34, 0.6);
+            color: var(--text-muted);
+            font-family: var(--font-sans);
+            font-size: 12px;
+            font-weight: 700;
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--t-fast);
+        }
+
+        .calc-preset-btn:hover {
+            border-color: var(--amber);
+            color: #FFFFFF;
+        }
+
+        .calc-preset-btn.active {
+            background: var(--amber);
+            border-color: var(--amber);
+            color: #061412;
+        }
+
+        /* Action Footer */
+        .calc-footer-actions {
+            margin-top: 18px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-whatsapp-share {
+            flex: 1;
+            padding: 15px 20px;
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            color: #061412;
+            font-size: 13px;
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.28);
+        }
+
+        .btn-whatsapp-share:hover {
+            box-shadow: 0 12px 30px rgba(16, 185, 129, 0.44);
+            filter: brightness(1.06);
+        }
+
+        .btn-calc-reset {
+            padding: 15px 18px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            font-family: var(--font-sans);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            cursor: pointer;
+            transition: all var(--t-fast);
+        }
+
+        .btn-calc-reset:hover {
+            border-color: var(--amber);
+            color: var(--amber-bright);
+        }
+
+        /* ===== COMPACT CARDS (SERVICES & PRODUCTS) ===== */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        #products .cards {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 18px 18px 15px;
+            border-radius: var(--radius-md);
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+            backdrop-filter: blur(8px);
+            overflow: hidden;
+            transition: transform var(--t-med), box-shadow var(--t-med), border-color var(--t-fast), background var(--t-fast), opacity 0.6s var(--ease);
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--amber), var(--cyan));
+            opacity: 0;
+            transition: opacity var(--t-fast);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            background: var(--bg-card-hover);
+            border-color: var(--border-amber);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .card:hover::before { opacity: 1; }
+
+        .emoji {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(245, 158, 11, 0.28);
+            font-size: 18px;
+            margin-bottom: 12px;
+            transition: transform var(--t-fast);
+        }
+
+        .card:hover .emoji { transform: scale(1.08); }
+
+        .card h3 {
+            font-family: var(--font-sans);
+            font-size: 15.5px;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
+
+        .card p { font-size: 12.5px; color: var(--text-muted); line-height: 1.5; }
+
+        .card-footer-row {
+            margin-top: 14px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .card-tag {
+            font-size: 9.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #34D399;
+        }
+
+        .card-link {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--amber-bright);
+            transition: color var(--t-fast), transform var(--t-fast);
+        }
+
+        .card-link:hover { color: #FFFFFF; transform: translateX(3px); }
+
+        /* ===== PRODUCT GALLERY ===== */
+        .gallery-backdrop {
+            width: min(1240px, calc(100% - 40px));
+            margin: 22px auto 0;
+        }
+
+        .gallery-backdrop .cards {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .gallery-backdrop .card { padding: 12px; }
+
+        .gallery-backdrop .card a {
+            display: block;
+            background: #FFFFFF;
+            border-radius: var(--radius-sm);
+            padding: 8px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+
+        .gallery-backdrop .card img {
+            width: 100%;
+            height: 125px;
+            object-fit: contain;
+            margin: 0 auto;
+            transition: transform var(--t-med);
+        }
+
+        .gallery-backdrop .card:hover img { transform: scale(1.06); }
+        .gallery-backdrop .card h3 { font-size: 14px; margin-bottom: 2px; }
+        .gallery-backdrop .card p { font-size: 12px; }
+
+        /* ===== BRANDS ===== */
+        .brands .cards {
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .brand-card {
+            padding: 20px 10px;
+            border-radius: var(--radius-sm);
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            text-align: center;
+            font-family: var(--font-sans);
+            font-size: 13.5px;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            color: var(--text-main);
+            transition: border-color var(--t-fast), color var(--t-fast), transform var(--t-fast), box-shadow var(--t-fast), opacity 0.6s var(--ease);
+        }
+
+        .brand-card:hover {
+            border-color: var(--amber);
+            color: var(--amber-bright);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        /* ===== CONTACT ===== */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1.15fr 0.95fr;
+            gap: 24px;
+        }
+
+        .contact-info,
+        .contact-form {
+            padding: 36px;
+            border-radius: var(--radius-md);
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-card);
+        }
+
+        .contact-info {
+            background: linear-gradient(160deg, #102D28 0%, #091B18 100%);
+            border-top: 3px solid var(--amber);
+        }
+
+        .contact-info h2,
+        .contact-form h2 {
+            font-family: var(--font-serif);
+            font-size: 26px;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 16px;
+        }
+
+        .contact-info p { font-size: 14px; color: var(--text-muted); margin: 12px 0; }
+        .contact-info p b { color: var(--text-main); }
+
+        .contact-info a.phone-link {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--amber-bright);
+        }
+
+        .contact-call-actions {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .contact-call-actions .btn { flex: 1; min-width: 125px; }
+
+        .map-wrapper {
+            margin-top: 16px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .map-wrapper iframe { width: 100%; height: 210px; border: 0; display: block; }
+
+        .contact-form input,
+        .contact-form select,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px 14px;
+            margin-bottom: 12px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: var(--bg-deep);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            font-size: 13.5px;
+            outline: none;
+            transition: border-color var(--t-fast), background var(--t-fast);
+        }
+
+        .contact-form input::placeholder,
+        .contact-form textarea::placeholder { color: var(--text-dim); }
+
+        .contact-form input:focus,
+        .contact-form select:focus,
+        .contact-form textarea:focus {
+            border-color: var(--amber);
+            background: #0A1F1C;
+        }
+
+        .contact-form textarea { height: 112px; resize: vertical; }
+        .contact-form .btn { width: 100%; }
+
+        /* ===== FOOTER ===== */
+        footer {
+            margin-top: 52px;
+            padding: 44px 20px 92px;
+            background: #040D0C;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            text-align: center;
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        footer h3 {
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #FFFFFF;
+            margin-bottom: 6px;
+        }
+
+        footer span { color: var(--amber-bright); font-weight: 700; }
+
+        /* ===== FLOATING ACTIONS (ALWAYS BOTTOM-RIGHT) ===== */
+        .floating-actions {
+            position: fixed;
+            right: 16px;
+            bottom: 16px;
+            left: auto;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+        }
+
+        .float-btn {
+            padding: 10px 16px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            white-space: nowrap;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+            transition: transform var(--t-fast);
+        }
+
+        .float-call {
+            background: linear-gradient(135deg, var(--amber), #D97706);
+            color: #061412;
+        }
+
+        .float-whatsapp { background: #10B981; color: #061412; }
+        .float-btn:hover { transform: translateY(-2px); }
+
+        /* ===== TOAST ===== */
+        .toast-notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 4000;
+            border-radius: var(--radius-sm);
+            background: var(--bg-card-solid);
+            color: var(--text-main);
+            border: 1px solid var(--border-amber);
+            border-left: 4px solid var(--amber);
+            padding: 14px 20px;
+            font-size: 13px;
+            box-shadow: var(--shadow-card);
+            transform: translateX(130%);
+            transition: transform 0.3s var(--ease);
+        }
+
+        .toast-notification.show { transform: translateX(0); }
+
+        /* ===== ACCESSIBILITY FOCUS ===== */
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible {
+            outline: 2px solid var(--amber);
+            outline-offset: 2px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1040px) {
+            header { flex-wrap: wrap; gap: 10px; }
+
+            .logo {
+                font-size: 13.5px;
+                flex: 1;
+                min-width: 0;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .mobile-menu-toggle { display: inline-flex; }
+
+            nav {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+                padding-top: 12px;
+                border-top: 1px solid var(--border);
+            }
+
+            nav.open { display: flex; }
+
+            nav a {
+                padding: 10px 12px;
+                border-radius: var(--radius-sm);
+                background: var(--bg-card-solid);
+                border: 1px solid var(--border);
+            }
+
+            .contact-container { grid-template-columns: 1fr; }
+
+            .cards,
+            #products .cards,
+            .gallery-backdrop .cards {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .brands .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+
+        @media (max-width: 680px) {
+            .calc-grid-items {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+        }
+
+        @media (max-width: 580px) {
+            .hero,
+            section,
+            .gallery-backdrop {
+                width: calc(100% - 24px);
+            }
+
+            .hero {
+                padding: 36px 20px;
+                margin-top: 16px;
+            }
+
+            .hero-actions { flex-direction: column; }
+            .hero-actions .btn { width: 100%; }
+
+            .calc-top-strip { padding: 14px 16px; }
+            .calc-body { padding: 14px; }
+            .calc-row-card { padding: 10px 12px; }
+
+            .calc-row-icon {
+                width: 34px;
+                height: 34px;
+                font-size: 16px;
+            }
+
+            .calc-item-name { font-size: 13px; }
+            .calc-duration-panel { padding: 14px; }
+            .calc-preset-row { gap: 6px; }
+
+            .calc-preset-btn {
+                font-size: 11px;
+                padding: 7px 2px;
+            }
+
+            .calc-footer-actions { flex-direction: column; }
+
+            .btn-whatsapp-share,
+            .btn-calc-reset {
+                width: 100%;
+            }
+
+            .cards,
+            #products .cards,
+            .gallery-backdrop .cards {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+
+            .card { padding: 14px 12px 12px; }
+            .emoji { width: 32px; height: 32px; font-size: 15px; margin-bottom: 8px; }
+            .card h3 { font-size: 13.5px; }
+            .card p { font-size: 11.5px; }
+
+            .card-footer-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 4px;
+                margin-top: 10px;
+                padding-top: 8px;
+            }
+
+            .gallery-backdrop .card img { height: 96px; }
+            .brands .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+            .about>div,
+            .contact-info,
+            .contact-form {
+                padding: 22px 16px;
+            }
+
+            .contact-call-actions { flex-direction: column; }
+
+            .floating-actions {
+                right: 14px;
+                bottom: 14px;
+                left: auto;
+                flex-direction: column;
+                align-items: flex-end;
+                gap: 8px;
+            }
+
+            .float-btn {
+                padding: 10px 14px;
+                font-size: 10.5px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+            .reveal-on-scroll { opacity: 1; transform: none; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="toast" class="toast-notification" role="status" aria-live="polite"></div>
+
+    <!-- NAVBAR -->
+    <header>
+        <div class="logo">⚡ POWER EDGE SOLUTIONS</div>
+
+        <div class="header-controls">
+            <select id="langSwitcher" class="lang-select" aria-label="Select Language">
+                <option value="en">🌐 EN</option>
+                <option value="te">🌐 తెలుగు</option>
+                <option value="hi">🌐 हिन्दी</option>
+            </select>
+
+            <button type="button" class="mobile-menu-toggle" id="mobileMenuBtn" aria-label="Toggle Navigation Menu"
+                aria-expanded="false">
+                ☰
+            </button>
+        </div>
+
+        <nav id="mainNav">
+            <a href="#home" data-i18n="nav_home">Home</a>
+            <a href="#about" data-i18n="nav_about">About</a>
+            <a href="#calculator" data-i18n="nav_calc">Calculator</a>
+            <a href="#products" data-i18n="nav_products">Products</a>
+            <a href="#services" data-i18n="nav_services">Services</a>
+            <a href="#contact" data-i18n="nav_contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-badge" data-i18n="hero_badge">⚡ Trusted Power Backup Experts • Hyderabad</div>
+            <h1 data-i18n="hero_title">Reliable Power. <span>Uninterrupted Performance.</span></h1>
+
+            <p data-i18n="hero_desc">
+                Smart inverter, UPS and battery solutions to keep your home and business powered without interruption.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#contact" class="btn" data-i18n="hero_cta">Get a Free Enquiry →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="reveal-on-scroll">
+        <div class="about">
+            <div>
+                <h2 data-i18n="about_title">About Our Company</h2>
+                <p data-i18n="about_desc">
+                    Power Edge Solution and Services provides complete inverter and UPS solutions.
+                    We deal in sales, installation, repair and maintenance of different types of power backup systems.
+                    <br><br>
+                    Our goal is to provide quality products, professional services and reliable customer support for
+                    every power requirement.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- MOBILE-FIRST ESTIMATE CALCULATOR -->
+    <section id="calculator" class="reveal-on-scroll">
+        <div class="section-title">
+            <h2 data-i18n="calc_title">Power Backup Estimate Calculator</h2>
+            <p data-i18n="calc_sub">Select your appliances and send your requirement directly on WhatsApp</p>
+        </div>
+
+        <div class="calc-wrapper">
+            <div class="calc-top-strip">
+                <div class="calc-top-stats">
+                    <span class="calc-stat-chip" id="calcSelectedCount">📦 <strong>9</strong> items</span>
+                    <span class="calc-stat-chip" id="calcDurationChip">⏱ <strong>4 hrs</strong> backup</span>
+                </div>
+            </div>
+
+            <div class="calc-body">
+                <div class="calc-grid-items" id="calcItemsContainer"></div>
+
+                <div class="calc-duration-panel">
+                    <div class="calc-duration-head">
+                        <label for="backupHours" data-i18n="calc_hours_label">Backup Duration Needed</label>
+                        <span class="calc-duration-value" id="backupHoursDisplay">4 hrs</span>
+                    </div>
+                    <input type="range" class="calc-slider" id="backupHours" min="1" max="10" value="4">
+                    <div class="calc-preset-row" id="calcPresets">
+                        <button type="button" class="calc-preset-btn" data-hours="2">2h</button>
+                        <button type="button" class="calc-preset-btn active" data-hours="4">4h</button>
+                        <button type="button" class="calc-preset-btn" data-hours="6">6h</button>
+                        <button type="button" class="calc-preset-btn" data-hours="8">8h</button>
+                        <button type="button" class="calc-preset-btn" data-hours="10">10h</button>
+                    </div>
+                </div>
+
+                <div class="calc-footer-actions">
+                    <button type="button" class="btn btn-whatsapp-share" id="whatsappEstimateBtn" data-i18n="calc_wa">
+                        💬 Share Estimate on WhatsApp
+                    </button>
+                    <button type="button" class="btn-calc-reset" id="resetCalcBtn" data-i18n="calc_reset">
+                        ↺ Reset
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BRANDS -->
+    <section class="brands reveal-on-scroll">
+        <div class="section-title">
+            <h2 data-i18n="brands_title">Brands We Deal In</h2>
+            <p data-i18n="brands_sub">Products and solutions from leading power backup brands</p>
+        </div>
+
+        <div class="cards">
+            <div class="brand-card reveal-on-scroll">LUMINOUS & BATTRIES</div>
+            <div class="brand-card reveal-on-scroll">MICROTEK BATRRIES</div>
+            <div class="brand-card reveal-on-scroll">APC</div>
+            <div class="brand-card reveal-on-scroll">SUNMAX</div>
+            <div class="brand-card reveal-on-scroll">AMARON BATTRIES & INVERTER</div>
+            <div class="brand-card reveal-on-scroll">MICROTECK INVERTER</div>
+            <div class="brand-card reveal-on-scroll">SU-MAX</div>
+            <div class="brand-card reveal-on-scroll">EMERSION</div>
+        </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="products" class="reveal-on-scroll">
+        <div class="section-title">
+            <h2 data-i18n="products_title">Our Products</h2>
+            <p data-i18n="products_sub">Power backup products for every requirement</p>
+        </div>
+
+        <div class="cards">
+            <div class="card reveal-on-scroll">
+                <div>
+                    <div class="emoji">🔋</div>
+                    <h3>Home Inverters</h3>
+                    <p>Reliable inverter solutions for residential use.</p>
+                </div>
+                <div class="card-footer-row">
+                    <span class="card-tag">Residential Series</span>
+                    <a href="#contact" class="card-link">Get Quote →</a>
+                </div>
+            </div>
+
+            <div class="card reveal-on-scroll">
+                <div>
+                    <div class="emoji">⚡</div>
+                    <h3>Online UPS</h3>
+                    <p>Continuous power backup for sensitive equipment.</p>
+                </div>
+                <div class="card-footer-row">
+                    <span class="card-tag">Double Conversion</span>
+                    <a href="#contact" class="card-link">Get Quote →</a>
+                </div>
+            </div>
+
+            <div class="card reveal-on-scroll">
+                <div>
+                    <div class="emoji">🔌</div>
+                    <h3>UPS Batteries</h3>
+                    <p>Battery options for different backup requirements.</p>
+                </div>
+                <div class="card-footer-row">
+                    <span class="card-tag">High Cycle Life</span>
+                    <a href="#contact" class="card-link">Get Quote →</a>
+                </div>
+            </div>
+
+            <div class="card reveal-on-scroll">
+                <div>
+                    <div class="emoji">🔋</div>
+                    <h3>Battery Replacement</h3>
+                    <p>Power backup systems for Inverter and UPS </p>
+                </div>
+                <div class="card-footer-row">
+                    <span class="card-tag">Heavy-Duty Load</span>
+                    <a href="#contact" class="card-link">Get Quote →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCT GALLERY -->
+    <div class="gallery-backdrop reveal-on-scroll">
+        <div class="cards">
+            <div class="card reveal-on-scroll">
+                <a href="#contact">
+                    <img src="./home inverter.jpg"
+                        onerror="this.onerror=null;this.src='https://placehold.co/600x400/eef2ff/061412?text=Home+Inverter';"
+                        alt="Home Inverter">
+                </a>
+                <h3>Home Inverter</h3>
+                <p>Reliable home inverter solutions.</p>
+            </div>
+
+            <div class="card reveal-on-scroll">
+                <a href="#contact">
+                    <img src="./online ups.jpg"
+                        onerror="this.onerror=null;this.src='https://placehold.co/600x400/eef2ff/061412?text=Online+UPS';"
+                        alt="Online UPS">
+                </a>
+                <h3>Online UPS</h3>
+                <p>Professional UPS solutions.</p>
+            </div>
+
+            <div class="card reveal-on-scroll">
+                <a href="#contact">
+                    <img src="./ups battery.jpg"
+                        onerror="this.onerror=null;this.src='https://placehold.co/600x400/eef2ff/061412?text=UPS+Battery';"
+                        alt="UPS Battery">
+                </a>
+                <h3>UPS Battery</h3>
+                <p>Quality battery solutions.</p>
+            </div>
+
+            <div class="card reveal-on-scroll">
+                <a href="#contact">
+                    <img src="./luminus products.jpg"
+                        onerror="this.onerror=null;this.src='https://placehold.co/600x400/eef2ff/061412?text=Luminous+Products';"
+                        alt="Luminous Inverter">
+                </a>
+                <h3>Luminous Products</h3>
+                <p>Inverter and battery products.</p>
+            </div>
+
+            <div class="card reveal-on-scroll">
+                <a href="#contact">
+                    <img src="./amaron battries and inverter.jpg"
+                        onerror="this.onerror=null;this.src='https://placehold.co/600x400/eef2ff/061412?text=Industrial+UPS';"
+                        alt="Amaron Inverter and Batteries">
+                </a>
+                <h3>Amaron Inveter and Battries</h3>
+                <p>Lasts Long Really Long</p>
+            </div>
+
+            <div class="card reveal-on-scroll">
+                <a href="#contact">
+                    <img src="./emersion.jpg"
+                        onerror="this.onerror=null;this.src='https://placehold.co/600x400/eef2ff/061412?text=Tubular+Battery';"
+                        alt="Emersion UPS">
+                </a>
+                <h3>Emersion UPS</h3>
+                <p>Go Bold</p>
+            </div>
+
+            <div class="card reveal-on-scroll">
+                <a href="#contact">
+                    <img src="./sunmax.jpg"
+                        onerror="this.onerror=null;this.src='https://placehold.co/600x400/eef2ff/061412?text=Solar+Inverter';"
+                        alt="Sun-Max Inverter and Batteries">
+                </a>
+                <h3>Sun-Max Iverter & Battires</h3>
+                <p>Energy-Efficient Solutions</p>
+            </div>
+
+            <div class="card reveal-on-scroll">
+                <a href="#contact">
+                    <img src="./microteck inverter and battries.jpg"
+                        onerror="this.onerror=null;this.src='https://placehold.co/600x400/eef2ff/061412?text=On-Site+Installation';"
+                        alt="Microteck Inverter and Batteries">
+                </a>
+                <h3>On-Site Installation</h3>
+                <p>Raho On Full On</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SERVICES -->
+    <section id="services" class="reveal-on-scroll">
+        <div class="section-title">
+            <h2 data-i18n="services_title">Our Services</h2>
+            <p data-i18n="services_sub">Complete power backup solutions under one roof</p>
+        </div>
+
+        <div class="cards">
+            <div class="card reveal-on-scroll">
+                <div>
+                    <div class="emoji">🔋</div>
+                    <h3>Inverter Sales</h3>
+                    <p>Home, commercial and industrial inverter sales.</p>
+                </div>
+                <div class="card-footer-row">
+                    <span class="card-tag">Sales & Sizing</span>
+                    <a href="#contact" class="card-link">Enquire →</a>
+                </div>
+            </div>
+
+            <div class="card reveal-on-scroll">
+                <div>
+                    <div class="emoji">⚡</div>
+                    <h3>UPS Sales</h3>
+                    <p>Online UPS, offline UPS and backup solutions.</p>
+                </div>
+                <div class="card-footer-row">
+                    <span class="card-tag">Zero-Transfer Backup</span>
+                    <a href="#contact" class="card-link">Enquire →</a>
+                </div>
+            </div>
+
+            <div class="card reveal-on-scroll">
+                <div>
+                    <div class="emoji">🔧</div>
+                    <h3>Inverter & UPS Repair</h3>
+                    <p>Professional inverter and UPS troubleshooting and repair.</p>
+                </div>
+                <div class="card-footer-row">
+                    <span class="card-tag">Diagnostics & Fix</span>
+                    <a href="#contact" class="card-link">Book Repair →</a>
+                </div>
+            </div>
+
+            <div class="card reveal-on-scroll">
+                <div>
+                    <div class="emoji">🛠️</div>
+                    <h3>Installation</h3>
+                    <p>Installation, setup and maintenance services.</p>
+                </div>
+                <div class="card-footer-row">
+                    <span class="card-tag">On-Site Setup</span>
+                    <a href="#contact" class="card-link">Schedule →</a>
+                </div>
+            </div>
+
+            <div class="card reveal-on-scroll">
+                <div>
+                    <div class="emoji">🔌</div>
+                    <h3>Battery Sales & Replacement</h3>
+                    <p>Battery sales, replacement and related services.</p>
+                </div>
+                <div class="card-footer-row">
+                    <span class="card-tag">Tubular & SMF</span>
+                    <a href="#contact" class="card-link">Check Options →</a>
+                </div>
+            </div>
+
+            <div class="card reveal-on-scroll">
+                <div>
+                    <div class="emoji">🏢</div>
+                    <h3>Commercial Solutions</h3>
+                    <p>Power backup solutions for offices and businesses.</p>
+                </div>
+                <div class="card-footer-row">
+                    <span class="card-tag">Enterprise & AMC</span>
+                    <a href="#contact" class="card-link">Request AMC →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="reveal-on-scroll">
+        <div class="section-title">
+            <h2 data-i18n="contact_title">Contact Our Team</h2>
+            <p data-i18n="contact_sub">Have a question? Send us your enquiry, call us, or visit our Hyderabad office.
+            </p>
+        </div>
+
+        <div class="contact-container">
+            <form class="contact-form" id="enquiryForm">
+                <h2 data-i18n="form_title">Request a custom Quote or Site Visit</h2>
+
+                <input type="text" id="name" placeholder="Your Full Name" required>
+                <input type="tel" id="phone" placeholder="10-Digit Mobile Number" pattern="[0-9]{10}" maxlength="10"
+                    required>
+                <input type="email" id="email" placeholder="Email Address" required>
+
+                <select id="service" required>
+                    <option value="">Select Your Requirement</option>
+                    <option>Inverter Sales</option>
+                    <option>UPS Sales</option>
+                    <option>Inverter Repair</option>
+                    <option>UPS Repair</option>
+                    <option>Battery Replacement</option>
+                    <option>Maintenance &amp; AMC</option>
+                    
+                    <option>Other</option>
+                </select>
+
+                <textarea id="message" placeholder="Describe your requirement..." required></textarea>
+
+                <button type="submit" class="btn" data-i18n="form_submit">
+                    Send Enquiry on WhatsApp
+                </button>
+            </form>
+
+            <div class="contact-info">
+                <h2 data-i18n="contact_info_title">Get In Touch</h2>
+
+                <p>⚡ <b>Company:</b><br>Power Edge Solution and Services</p>
+                <p>📞 <b>Phone Call Support:</b><br><a href="tel:+919502148714" class="phone-link">+91 9502148714</a>
+                </p>
+                <p>📧 <a href="mailto:amardls92@gmail.com" class="email-link">amardls92@gmail.com</a></p>
+                <p>📍 <b>Address:</b><br>Chandrayangutta (Street Address): House No. 18-10-38/G/1A, Opposite SH Function
+                    Hall, Omer Colony, Balapur Road, Chandrayangutta, Hyderabad, Telangana 500005 Hyderabad, Telangana,
+                    India</p>
+
+                <div class="contact-call-actions">
+                    <a href="tel:+919502148714" class="btn btn-call">📞 Call Now</a>
+                    <a href="https://wa.me/919502148714" target="_blank" rel="noopener noreferrer" class="btn">💬
+                        WhatsApp</a>
+                </div>
+
+                <div class="map-wrapper">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3808.822109294555!2d78.48501887413953!3d17.324130104626533!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcba3005e659763%3A0x72b381ceea641682!2sPower%20Edge%20Solutions%20and%20Services!5e0!3m2!1sen!2sin!4v1798594459957!5m2!1sen!2sin"
+                        width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <h3>⚡ POWER EDGE SOLUTION AND SERVICES</h3>
+        <p>Inverter & UPS Sales | Repair | Installation | Services | Hyderabad, Telangana</p>
+        <p>© <span id="year"></span> Power Edge Solution and Services. All Rights Reserved.</p>
+    </footer>
+
+    <div class="floating-actions">
+        <a class="float-btn float-call" href="tel:+919502148714" aria-label="Call Power Edge">📞 Call Now</a>
+        <a class="float-btn float-whatsapp" href="https://wa.me/919502148714" target="_blank" rel="noopener noreferrer"
+            aria-label="Chat on WhatsApp">💬 WhatsApp</a>
+    </div>
+
+    <script>
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+        // ===== SCROLL-REVEAL ANIMATIONS =====
+        const revealEls = document.querySelectorAll(".reveal-on-scroll");
+        if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.12,
+                rootMargin: "0px 0px -40px 0px"
+            });
+            revealEls.forEach((el) => revealObserver.observe(el));
+        } else {
+            revealEls.forEach((el) => el.classList.add("is-visible"));
+        }
+
+        // ===== MULTI-LANGUAGE SUPPORT =====
+        const TRANSLATIONS = {
+            en: {
+                nav_home: "Home", nav_about: "About", nav_calc: "Calculator",
+                nav_services: "Services", nav_products: "Products", nav_contact: "Contact",
+                hero_badge: "⚡ Trusted Power Backup Experts • Hyderabad",
+                hero_title: "Reliable Power. <span>Uninterrupted Performance.</span>",
+                hero_desc: "Smart inverter, UPS and battery solutions to keep your home and business powered without interruption.",
+                hero_cta: "Get a Free Enquiry →",
+                about_title: "About Our Company",
+                about_desc: "Power Edge Solution and Services provides complete inverter and UPS solutions. We deal in sales, installation, repair and maintenance of different types of power backup systems.<br><br>Our goal is to provide quality products, professional services and reliable customer support for every power requirement.",
+                calc_title: "Power Backup Estimate Calculator",
+                calc_sub: "Select your appliances and send your requirement directly on WhatsApp",
+                calc_hours_label: "Backup Duration Needed",
+                calc_wa: "💬 Share Estimate on WhatsApp",
+                calc_reset: "↺ Reset",
+                services_title: "Our Services", services_sub: "Complete power backup solutions under one roof",
+                products_title: "Our Products", products_sub: "Power backup products for every requirement",
+                brands_title: "Brands We Deal In", brands_sub: "Products and solutions from leading power backup brands",
+                contact_title: "Contact Our Team", contact_sub: "Have a question? Send us your enquiry, call us, or visit our Hyderabad office.",
+                contact_info_title: "Get In Touch", form_title: "Request a custom Quote or Site Visit",
+                form_submit: "Send Enquiry on WhatsApp"
+            },
+            te: {
+                nav_home: "హోమ్", nav_about: "మా గురించి", nav_calc: "కాలిక్యులేటర్",
+                nav_services: "సేవలు", nav_products: "ఉత్పత్తులు", nav_contact: "సంప్రదించండి",
+                hero_badge: "⚡ విశ్వసనీయ పవర్ బ్యాకప్ నిపుణులు • హైదరాబాద్",
+                hero_title: "నమ్మకమైన విద్యుత్. <span>నిరంతర పనితీరు.</span>",
+                hero_desc: "మీ ఇల్లు మరియు వ్యాపారం కోసం నిరంతర విద్యుత్ అందించే స్మార్ట్ ఇన్వర్టర్, UPS మరియు బ్యాటరీ పరిష్కారాలు.",
+                hero_cta: "ఉచిత ఎంక్వైరీ చేయండి →",
+                about_title: "మా కంపెనీ గురించి",
+                about_desc: "పవర్ ఎడ్జ్ సొల్యూషన్ అండ్ సర్వీసెస్ పూర్తి ఇన్వర్టర్ మరియు UPS పరిష్కారాలను అందిస్తుంది.<br><br>ప్రతి విద్యుత్ అవసరానికి నాణ్యమైన ఉత్పత్తులు మరియు నమ్మకమైన కస్టమర్ సపోర్ట్ అందించడమే మా లక్ష్యం.",
+                calc_title: "పవర్ బ్యాకప్ అంచనా కాలిక్యులేటర్",
+                calc_sub: "మీ పరికరాలను ఎంచుకుని WhatsAppలో మీ అవసరాన్ని పంపండి",
+                calc_hours_label: "అవసరమైన బ్యాకప్ సమయం",
+                calc_wa: "💬 WhatsApp‌లో షేర్ చేయండి",
+                calc_reset: "↺ రీసెట్",
+                services_title: "మా సేవలు", services_sub: "ఒకే చోట పూర్తి పవర్ బ్యాకప్ పరిష్కారాలు",
+                products_title: "మా ఉత్పత్తులు", products_sub: "ప్రతి అవసరానికి పవర్ బ్యాకప్ ఉత్పత్తులు",
+                brands_title: "మేము విక్రయించే బ్రాండ్‌లు", brands_sub: "ప్రముఖ పవర్ బ్యాకప్ బ్రాండ్‌ల ఉత్పత్తులు",
+                contact_title: "మా టీమ్‌ను సంప్రదించండి", contact_sub: "ప్రశ్న ఉందా? మాకు ఎంక్వైరీ పంపండి లేదా హైదరాబాద్ కార్యాలయాన్ని సందర్శించండి.",
+                contact_info_title: "సంప్రదింపు వివరాలు", form_title: "కస్టమర్ ఎంక్వైరీ",
+                form_submit: "WhatsAppలో పంపండి"
+            },
+            hi: {
+                nav_home: "होम", nav_about: "हमारे बारे में", nav_calc: "कैलकुलेटर",
+                nav_services: "सेवाएं", nav_products: "उत्पाद", nav_contact: "संपर्क",
+                hero_badge: "⚡ विश्वसनीय पावर बैकअप विशेषज्ञ • हैदराबाद",
+                hero_title: "भरोसेमंद बिजली. <span>निरंतर प्रदर्शन.</span>",
+                hero_desc: "आपके घर और व्यवसाय को बिना रुकावट बिजली देने के लिए स्मार्ट इन्वर्टर, UPS और बैटरी समाधान।",
+                hero_cta: "मुफ़्त पूछताछ करें →",
+                about_title: "हमारी कंपनी के बारे में",
+                about_desc: "पावर एज सॉल्यूशन एंड सर्विसेज़ संपूर्ण इन्वर्टर और UPS समाधान प्रदान करता है।<br><br>हमारा लक्ष्य हर ज़रूरत के लिए गुणवत्तापूर्ण उत्पाद और भरोसेमंद ग्राहक सहायता देना है।",
+                calc_title: "पावर बैकअप अनुमान कैलकुलेटर",
+                calc_sub: "अपने उपकरण चुनें और अपनी ज़रूरत सीधे WhatsApp पर भेजें",
+                calc_hours_label: "आवश्यक बैकअप समय",
+                calc_wa: "💬 WhatsApp पर शेयर करें",
+                calc_reset: "↺ रीसेट",
+                services_title: "हमारी सेवाएं", services_sub: "एक ही छत के नीचे संपूर्ण पावर बैकअप समाधान",
+                products_title: "हमारे उत्पाद", products_sub: "हर ज़रूरत के लिए पावर बैकअप उत्पाद",
+                brands_title: "हमारे ब्रांड", brands_sub: "प्रमुख पावर बैकअप ब्रांड के उत्पाद",
+                contact_title: "हमारी टीम से संपर्क करें", contact_sub: "कोई सवाल है? पूछताछ भेजें, कॉल करें या हमारे हैदराबाद कार्यालय आएं।",
+                contact_info_title: "संपर्क करें", form_title: "ग्राहक पूछताछ",
+                form_submit: "WhatsApp पर भेजें"
+            }
+        };
+
+        function applyLanguage(lang) {
+            const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
+            document.documentElement.lang = lang;
+            document.querySelectorAll("[data-i18n]").forEach(el => {
+                const key = el.getAttribute("data-i18n");
+                if (dict[key]) el.innerHTML = dict[key];
+            });
+            localStorage.setItem("power_edge_lang", lang);
+        }
+
+        const langSwitcher = document.getElementById("langSwitcher");
+        const savedLang = localStorage.getItem("power_edge_lang") || "en";
+        langSwitcher.value = savedLang;
+        applyLanguage(savedLang);
+        langSwitcher.addEventListener("change", (e) => {
+            applyLanguage(e.target.value);
+            showToast("Language updated!");
+        });
+
+        // ===== MOBILE-FIRST ESTIMATE CALCULATOR =====
+        const calcAppliances = [
+            { id: "fan", icon: "🌀", name: "Ceiling Fan", watt: 75, qty: 2 },
+            { id: "light", icon: "💡", name: "LED Tube / Bulb", watt: 20, qty: 4 },
+            { id: "tv", icon: "📺", name: "LED TV (32\"–55\")", watt: 80, qty: 1 },
+            { id: "wifi", icon: "📶", name: "Wi-Fi Router", watt: 15, qty: 1 },
+            { id: "laptop", icon: "💻", name: "Laptop / PC", watt: 65, qty: 1 },
+            { id: "fridge", icon: "🧊", name: "Refrigerator", watt: 200, qty: 0 }
+        ];
+
+        const calcItemsContainer = document.getElementById("calcItemsContainer");
+        const calcSelectedCount = document.getElementById("calcSelectedCount");
+        const calcDurationChip = document.getElementById("calcDurationChip");
+        const backupHoursInput = document.getElementById("backupHours");
+        const backupHoursDisplay = document.getElementById("backupHoursDisplay");
+        const presetButtons = document.querySelectorAll(".calc-preset-btn");
+        let latestEstimateSummary = "";
+
+        function renderCalcItems() {
+            calcItemsContainer.innerHTML = calcAppliances.map((item, idx) => `
+                <div class="calc-row-card ${item.qty > 0 ? "is-active" : ""}">
+                    <div class="calc-row-info">
+                        <div class="calc-row-icon">${item.icon}</div>
+                        <div class="calc-row-text">
+                            <div class="calc-item-name">${item.name}</div>
+                            <div class="calc-item-watt">${item.watt}W each</div>
+                        </div>
+                    </div>
+                    <div class="calc-stepper">
+                        <button type="button" onclick="adjustCalcQty(${idx}, -1)" aria-label="Decrease ${item.name}">−</button>
+                        <input type="text" value="${item.qty}" readonly aria-label="${item.name} quantity">
+                        <button type="button" onclick="adjustCalcQty(${idx}, 1)" aria-label="Increase ${item.name}">+</button>
+                    </div>
+                </div>
+            `).join("");
+            updateEstimate();
+        }
+
+        window.adjustCalcQty = function (idx, delta) {
+            calcAppliances[idx].qty = Math.max(0, Math.min(20, calcAppliances[idx].qty + delta));
+            renderCalcItems();
+        };
+
+        function syncPresetButtons(hours) {
+            presetButtons.forEach(btn => {
+                btn.classList.toggle("active", parseInt(btn.getAttribute("data-hours"), 10) === hours);
+            });
+        }
+
+        function updateEstimate() {
+            const hours = parseInt(backupHoursInput.value, 10) || 4;
+            backupHoursDisplay.textContent = hours + " hrs";
+            calcDurationChip.innerHTML = `⏱ <strong>${hours} hrs</strong> backup`;
+            syncPresetButtons(hours);
+
+            const totalItems = calcAppliances.reduce((sum, item) => sum + item.qty, 0);
+            calcSelectedCount.innerHTML = `📦 <strong>${totalItems}</strong> ${totalItems === 1 ? "item" : "items"}`;
+
+            latestEstimateSummary =
+                "Appliance Requirement:\n" +
+                calcAppliances.map(item => `${item.name}: ${item.qty}`).join("\n") +
+                `\nBackup Duration: ${hours} hrs`;
+        }
+
+        backupHoursInput.addEventListener("input", updateEstimate);
+
+        presetButtons.forEach(btn => {
+            btn.addEventListener("click", () => {
+                backupHoursInput.value = btn.getAttribute("data-hours");
+                updateEstimate();
+            });
+        });
+
+        document.getElementById("resetCalcBtn").addEventListener("click", () => {
+            calcAppliances.forEach(item => { item.qty = 0; });
+            backupHoursInput.value = 4;
+            renderCalcItems();
+            showToast("Calculator reset!");
+        });
+
+        renderCalcItems();
+
+        document.getElementById("whatsappEstimateBtn").addEventListener("click", async () => {
+            const hours = parseInt(backupHoursInput.value, 10) || 4;
+            const totalItems = calcAppliances.reduce((sum, item) => sum + item.qty, 0);
+            const totalWatts = calcAppliances.reduce((sum, item) => sum + item.qty * item.watt, 0);
+
+            try {
+                await fetch("/api/estimates", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        appliances: calcAppliances,
+                        backupHours: hours,
+                        totalItems,
+                        totalWatts
+                    })
+                });
+            } catch (err) {
+                console.warn("Could not save estimate to DB:", err);
+            }
+
+            const url = "https://wa.me/919502148714?text=" + encodeURIComponent("Hi Power Edge, here is my appliance requirement:\n\n" + latestEstimateSummary);
+            window.open(url, "_blank");
+        });
+        
+
+        // ===== MOBILE NAV =====
+        const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+        const mainNav = document.getElementById("mainNav");
+
+        mobileMenuBtn.addEventListener("click", () => {
+            const isOpen = mainNav.classList.toggle("open");
+            mobileMenuBtn.textContent = isOpen ? "✕" : "☰";
+            mobileMenuBtn.setAttribute("aria-expanded", isOpen);
+        });
+
+        mainNav.querySelectorAll("a").forEach(item => {
+            item.addEventListener("click", () => {
+                if (window.innerWidth <= 1040) {
+                    mainNav.classList.remove("open");
+                    mobileMenuBtn.textContent = "☰";
+                    mobileMenuBtn.setAttribute("aria-expanded", "false");
+                }
+            });
+        });
+
+        // ===== TOAST =====
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            toast.textContent = message;
+            toast.classList.add("show");
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 3600);
+        }
+
+        // ===== MAIN ENQUIRY FORM =====
+       document.getElementById("enquiryForm").addEventListener("submit", async function (event) {
+            event.preventDefault();
+            const name = document.getElementById("name").value.trim();
+            const phone = document.getElementById("phone").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const service = document.getElementById("service").value;
+            const message = document.getElementById("message").value.trim();
+
+            if (!name || !phone || !email || !service || !message) { showToast("Please fill all fields."); return; }
+            if (!/^[0-9]{10}$/.test(phone)) { showToast("Enter a valid 10-digit mobile number."); return; }
+
+            try {
+                const res = await fetch("/api/enquiries", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ name, phone, email, service, message })
+                });
+                if (!res.ok) throw new Error("Failed to save enquiry");
+                showToast("Enquiry saved! Opening WhatsApp...");
+            } catch (err) {
+                console.warn("DB save failed, continuing to WhatsApp:", err);
+                showToast("Opening WhatsApp...");
+            }
+
+            const whatsappMessage =
+                "NEW CUSTOMER ENQUIRY\n\n" +
+                "Name: " + name + "\n" +
+                "Phone: " + phone + "\n" +
+                "Email: " + email + "\n" +
+                "Requirement: " + service + "\n" +
+                "Message: " + message;
+
+            window.open("https://wa.me/919502148714?text=" + encodeURIComponent(whatsappMessage), "_blank");
+            this.reset();
+        });
+        
+    </script>
+
+</body>
+
+</html>
